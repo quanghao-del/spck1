@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-100">
+
+  <div class="bg-white p-8 rounded-2xl shadow-lg w-96">
+    <h2 class="text-2xl font-bold text-center text-blue-600 mb-6">Đăng nhập Admin</h2>
+
+    <form id="loginForm" class="flex flex-col gap-4">
+      <input id="email" type="email" placeholder="Email"
+        class="border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400" required>
+
+      <input id="password" type="password" placeholder="Mật khẩu"
+        class="border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400" required>
+
+      <button type="submit"
+        class="bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg font-semibold">
+        Đăng nhập
+      </button>
+    </form>
+
+    <p id="error" class="text-red-500 text-center mt-3 hidden">Sai email hoặc mật khẩu!</p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    // ⚙️ Firebase config (giữ nguyên như trang admin)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBCNX0msdJph8QW3pNaOstfap5E4qIshuM",
+      authDomain: "banhang-b3f37.firebaseapp.com",
+      projectId: "banhang-b3f37",
+      storageBucket: "banhang-b3f37.appspot.com",
+      messagingSenderId: "8859471447",
+      appId: "1:8859471447:web:06eeabfe00ec85cb47dd12",
+      measurementId: "G-KLNLS937FQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const errorEl = document.getElementById("error");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      // Lấy danh sách user trong Firestore
+      const snapshot = await getDocs(collection(db, "users"));
+      let isValid = false;
+
+      snapshot.forEach(docSnap => {
+        const user = docSnap.data();
+        if (user.email === email && user.password === password) {
+          isValid = true;
+        }
+      });
+
+      if (isValid) {
+        // ✅ Lưu trạng thái đăng nhập
+        localStorage.setItem("adminLoggedIn", "true");
+        window.location.href = "admin.html"; // chuyển đến trang quản lý
+      } else {
+        errorEl.classList.remove("hidden");
+      }
+    });
+
+  </script>
+</body>
+</html>

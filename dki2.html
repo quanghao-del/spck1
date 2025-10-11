@@ -75,43 +75,44 @@
 
 
   <script>
-     const firebaseConfig = {
-      apiKey: "AIzaSyBCNX0msdJph8QW3pNaOstfap5E4qIshuM",
-      authDomain: "banhang-b3f37.firebaseapp.com",
-      projectId: "banhang-b3f37",
-      stocrageBucket: "banhang-b3f37.firebasestorage.app",
-      messagingSenderId: "8859471447",
-      appId: "1:8859471447:web:06eeabfe00ec85cb47dd12",
-      measurementId: "G-KLNLS937FQ"
-    };
+  const firebaseConfig = {
+    apiKey: "AIzaSyBCNX0msdJph8QW3pNaOstfap5E4qIshuM",
+    authDomain: "banhang-b3f37.firebaseapp.com",
+    projectId: "banhang-b3f37",
+    storageBucket: "banhang-b3f37.appspot.com",
+    messagingSenderId: "8859471447",
+    appId: "1:8859471447:web:06eeabfe00ec85cb47dd12",
+    measurementId: "G-KLNLS937FQ"
+  };
 
-    // ✅ Khởi tạo Firebase & Firestore
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
+  // Khởi tạo Firebase & Firestore
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
 
+  // Xử lý đăng ký
+  document.getElementById("saveButton").addEventListener("click", () => {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
 
+    if (!email || !password) {
+      alert("Vui lòng nhập đầy đủ email và mật khẩu");
+      return;
+    }
 
-    // ✅ Lưu người dùng
-    document.getElementById("saveButton").addEventListener("click", () => {
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value.trim();
+    db.collection("users")
+      .doc(email)
+      .set({ email, password })
+      .then(() => {
+        alert("Đăng kí thành công!");
+        // 👉 Sau khi đăng ký xong thì chuyển sang trang đăng nhập
+        window.location.href = "login.html"; 
+      })
+      .catch((error) => {
+        alert("Đăng kí thất bại: " + error.message);
+      });
+  });
+</script>
 
-      if (!email || !password) {
-        alert("Vui lòng nhập đầy đủ username và password");
-        return;
-      }
-
-      db.collection("users")
-        .doc(email)
-        .set({ email, password })
-        .then(() => {
-          alert('Đăng kí thành công')
-        })
-        .catch((error) => {
-          alert('Đăng kí thất bại')
-        });
-    });
-  </script>
 
 </body>
 

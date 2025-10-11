@@ -1,36 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nike Store</title>
+  <link rel="stylesheet" href="./nam.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/themify-icons@1.0.1/css/themify-icons.css">
 </head>
 <body>
-    <link rel="stylesheet" href="./te.css">
-    <a href="Kids"> </a>
-  <div class="main-content">
-    <div class="all_Content">
-        <div class="products">
-            <div class="product-card1">
-                <img src="../img/th (10).jpg" alt="Product Image">
-                <h2>giày trẻ em</h2>
-                <p>$10.00</p>
-            </div>
-            <div class="product-card2">
-                <img src="../img/th (4).jpg" alt="Product Image">
-                <h2>giay tre em</h2>
-                <p>$20.00</p>
-            </div>
-            <div class="product-card3">
-                <img src="../img/th (5).jpg" alt="Product Image">
-                <h2>giay tre em </h2>
-                <p>$30.00</p>
-            </div>
-            <div class="product-card4">
-                <img src="../img/th (13).jpg" alt="Product Image">
-                <h2>giay hermes</h2>
-                <p>$40.00</p>
-            </div>
-            <link rel="stylesheet" href="./te.css">
+  <header>
+    <div class="global-branding">
+      <a href="index.html">
+      <img id="branding" width="80px" src="../img/nike.png" alt="Nike Logo" />
+      </a>
+    </div>
+    <div class="global-navbar">
+      <ul class="navbar">
+        <li class="item"><a href="">NEW & FEATURED</a></li>
+        <li class="item"><a href="./nam.html">Men</a></li>
+        <li class="item"><a href="./nu.html">Women</a></li>
+        <li class="item"><a href="./te.html">Kids</a></li>
+        <li class="item"><a href="">Sale</a></li>
+        <li class="item"><a href="">Customize</a></li>
+        <li class="item"><a href="">SNKRS</a></li>
+       
+      </ul>
+    </div>
+    <div class="global-search">
+      <i class="ti-search"></i>
+      <input type="text" placeholder="Search" id="btn-search" />
+    </div>
+    <div class="global-cateagory">
+      <i class="ti-heart"></i>
+      <i class="ti-shopping-cart-full"></i>
+    </div>
+  </header>
+
+  <main>
+    <div class="title-introduce">
+      <h3>🔥 New Styles On Sale: Up To 40% Off</h3>
+      <a href="#">Shop All Our New Markdowns</a>
+    </div>
+
+    <div class="main-content">
+      <div class="products">
+
+        <div class="product-card1">
+          <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/efc99256-dc07-4a8f-8d3e-fdf39cf7e57a/air-force-1-07-shoes-WrLlWX.png" alt="Nike Air Force 1">
+          <h2>Nike Air Force 1</h2>
+          <p>$120.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card2">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/38fbd04a-cbcc-4a42-87f9-18cf1958e8c9/air-max-270-mens-shoes-KkLcGR.png" alt="Nike Air Max 270">
+          <h2>Nike Air Max 270</h2>
+          <p>$150.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card3">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/23dcb2bb-f0ab-4b0e-b87b-70b63f2db3f8/air-jordan-1-mid-mens-shoes-86f1Zf.png" alt="Air Jordan 1 Mid">
+          <h2>Air Jordan 1 Mid</h2>
+          <p>$180.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card1">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/65c90815-4ff2-4578-bca1-40991b3a8a6e/zoomx-vaporfly-next-2-mens-road-racing-shoes-mg3nZp.png" alt="Nike ZoomX Vaporfly">
+          <h2>Nike ZoomX Vaporfly</h2>
+          <p>$210.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card2">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/abf2bfb5-0bc2-4fd7-92b0-22223c6f41c8/air-jordan-1-retro-high-og-mens-shoes-6Q1qX1.png" alt="Air Jordan 1 Retro High OG">
+          <h2>Air Jordan 1 Retro</h2>
+          <p>$200.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('🛒 Đã thêm vào giỏ hàng!');
+      });
+    });
+  </script>
 </body>
 </html>

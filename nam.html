@@ -1,65 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nike Store</title>
+  <link rel="stylesheet" href="./nam.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/themify-icons@1.0.1/css/themify-icons.css">
 </head>
 <body>
-        <header>
-      <div class="global-branding">
-        <img id="branding" width="80px" src="../img/nike.png" alt="" />
-      </div>
-      <div class="global-navbar">
-        <ul class="navbar">
-          <li class="item"><a href="">NEUW-FEATURED</a></li>
-          <li class="item"><a href="./nam.html">Men</a></li>
-          <li class="item"><a href="./nu.html">Women</a></li>
-          <li class="item"><a href="./te.html">Kids</a></li>
-          <li class="item"><a href="">Sale</a></li>
-          <li class="item"><a href="">Customies</a></li>
-          <li class="item"><a href="">SNKRS</a></li>
-          <li class="item"><a href="./login.html">dang nhap</a></li>
-        </ul>
-      </div>
-      <div class="global-search">
-        <i class="ti-search"></i>
-        <input type="text" placeholder="Search" id="btn-search" />
-      </div>
-      <div class="global-cateagory">
-        <i class="ti-heart"></i>
-        <i class="ti-shopping-cart-full"></i>
-      </div>
-    </header>
+  <header>
+    <div class="global-branding">
+      <a href="index.html">
+      <img id="branding" width="80px" src="../img/nike.png" alt="Nike Logo" />
+      </a>
+    </div>
+    <div class="global-navbar">
+      <ul class="navbar">
+        <li class="item"><a href="">NEW & FEATURED</a></li>
+        <li class="item"><a href="./nam.html">Men</a></li>
+        <li class="item"><a href="./nu.html">Women</a></li>
+        <li class="item"><a href="./te.html">Kids</a></li>
+        <li class="item"><a href="">Sale</a></li>
+        <li class="item"><a href="">Customize</a></li>
+        <li class="item"><a href="">SNKRS</a></li>
+      </ul>
+    </div>
+    <div class="global-search">
+      <i class="ti-search"></i>
+      <input type="text" placeholder="Search" id="btn-search" />
+    </div>
+    <div class="global-cateagory">
+      <i class="ti-heart"></i>
+      <i class="ti-shopping-cart-full"></i>
+    </div>
+  </header>
 
-    <main>
-      <div class="title-introduce">
-        <h3>New Styles On Sale: Up To 40% Off</h3>
-        <a href="">Shop All Our New Markdowns</a>
-      </div>
-      
+  <main>
+    <div class="title-introduce">
+      <h3>🔥 New Styles On Sale: Up To 40% Off</h3>
+      <a href="#">Shop All Our New Markdowns</a>
+    </div>
 
-    <link rel="stylesheet" href="./nam.css">
     <div class="main-content">
-        <div class="all_Content">
-            <div class="products">
-                <div class="product-card1">
-                    <img src="../img/th (11).jpg" alt="Product Image">
-                    <h2>giày</h2>
-                    <p>$110.00</p>
-                </div>
-                <div class="product-card2">
-                    <img src="../img/th (10).jpg" alt="Product Image">
-                    <h2>giay</h2>
-                    <p>$120.00</p>
-                </div>
-                
-</body>div class="product-card3">
-                    <img src="../img/th (9).jpg" alt="Product Image">
-                    <h2>giay</h2>
-                    <p>$310.00</p>
-                </div>
-               
+      <div class="products" id="productContainer">
+        <!-- Sản phẩm sẽ được hiển thị ở đây bằng JavaScript -->
+      </div>
+    </div>
+  </main>
 
-<link rel="stylesheet" href="./nam.css">
+  <!-- Firebase + hiển thị sản phẩm -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    // ⚙️ Thay cấu hình Firebase bằng của bạn
+ const firebaseConfig = {
+      apiKey: "AIzaSyBCNX0msdJph8QW3pNaOstfap5E4qIshuM",
+      authDomain: "banhang-b3f37.firebaseapp.com",
+      projectId: "banhang-b3f37",
+      storageBucket: "banhang-b3f37.appspot.com",
+      messagingSenderId: "8859471447",
+      appId: "1:8859471447:web:06eeabfe00ec85cb47dd12",
+      measurementId: "G-KLNLS937FQ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const productContainer = document.getElementById("productContainer");
+
+    // 🟢 Hàm load sản phẩm từ Firestore
+    async function loadProducts() {
+      const querySnapshot = await getDocs(collection(db, "products"));
+      productContainer.innerHTML = "";
+
+      querySnapshot.forEach((doc) => {
+        const p = doc.data();
+
+        const div = document.createElement("div");
+        div.classList.add("product-card");
+        div.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <h2>${p.name}</h2>
+          <p>$${p.price.toFixed(2)}</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        `;
+        productContainer.appendChild(div);
+      });
+
+      // Thêm sự kiện "Thêm vào giỏ"
+      document.querySelectorAll(".add-cart").forEach(btn => {
+        btn.addEventListener("click", () => {
+          alert("🛒 Đã thêm vào giỏ hàng!");
+        });
+      });
+    }
+
+    loadProducts();
+  </script>
+</body>
 </html>

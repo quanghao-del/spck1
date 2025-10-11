@@ -1,35 +1,94 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nike Women</title>
+  <link rel="stylesheet" href="./nu.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/themify-icons@1.0.1/css/themify-icons.css">
 </head>
 <body>
-    <link rel="stylesheet" href="./nu.css">
+
+  <header>
+    <div class="global-branding">
+      <a href="index.html">
+      <img id="branding" width="80px" src="../img/nike.png" alt="Nike Logo" />
+      </a>
+    </div>
+    <div class="global-navbar">
+      <ul class="navbar">
+        <li class="item"><a href="./index.html">Home</a></li>
+        <li class="item"><a href="./nam.html">Men</a></li>
+        <li class="item"><a href="./nu.html">Women</a></li>
+        <li class="item"><a href="./te.html">Kids</a></li>
+        <li class="item"><a href="#">Sale</a></li>
+        <li class="item"><a href="#">Customize</a></li>
+       
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="title-introduce">
+      <h3>✨ Women's Collection</h3>
+      <a href="#">Shop All Our New Arrivals</a>
+    </div>
+
     <div class="main-content">
-        <div class="all_Content">
-            <div class="products">
-                <div class="product-card1">
-                    <img src="../img/th (6).jpg" alt="Product Image">
-                    <h2>giày nữ</h2>
-                    <p>$140.00</p>
-                </div>
-                <div class="product-card2">
-                    <img src="../img/th (7).jpg" alt="Product Image">
-                    <h2>giay nữ</h2>
-                    <p>$140.00</p>
-                </div>
-                <div class="product-card3">
-                    <img src="../img/th (8).jpg" alt="Product Image">
-                    <h2>giay  nữ</h2>
-                    <p>$140.00</p>
-                </div>
-                <div class="product-card4">
-                    <img src="../img/th.jpg" alt="Product Image">
-                    <h2>giay du mục</h2>
-                    <p>$140.00</p>
-                </div>
-                <link rel="stylesheet" href="./nu.css">
+      <div class="products">
+
+        <div class="product-card">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/03cc517d-c0f2-4205-9a32-89ee1a8bc413/air-force-1-shadow-womens-shoes-Fd6X2v.png" alt="Nike Air Force 1 Shadow">
+          <h2>Nike Air Force 1 Shadow</h2>
+          <p>$140.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/2c384f8f-21a4-41a7-bb31-21bcbac8ce13/air-max-270-womens-shoes-Pgb4Jr.png" alt="Nike Air Max 270">
+          <h2>Nike Air Max 270</h2>
+          <p>$150.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/65ecb1cc-fcc9-4c4f-ae2e-4cbad3ff1c38/air-jordan-1-elevate-low-womens-shoes-zm9vR2.png" alt="Air Jordan 1 Elevate Low">
+          <h2>Air Jordan 1 Elevate Low</h2>
+          <p>$160.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/d3f60fa9-4db2-473d-8fdc-1f3e3ab60b92/pegasus-41-womens-road-running-shoes-rM5STh.png" alt="Nike Pegasus 41">
+          <h2>Nike Pegasus 41</h2>
+          <p>$130.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/0e8b712b-2c1f-4e2c-a7e9-96b8aee35b93/zoomx-vaporfly-next-2-womens-road-racing-shoes-lmHc5P.png" alt="Nike ZoomX Vaporfly Next% 2">
+          <h2>Nike ZoomX Vaporfly 2</h2>
+          <p>$210.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+        <div class="product-card">
+          <img src="https://static.nike.com/a/images/t_prod_ss/w_640,c_limit,f_auto/8ad0dd39-7d91-42b8-8864-b1eeec85c87c/invincible-3-womens-road-running-shoes-FvH9lt.png" alt="Nike Invincible 3">
+          <h2>Nike Invincible 3</h2>
+          <p>$180.00</p>
+          <button class="add-cart">Thêm vào giỏ</button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.add-cart').forEach(btn => {
+      btn.addEventListener('click', () => {
+        alert('🛍️ Sản phẩm đã được thêm vào giỏ hàng!');
+      });
+    });
+  </script>
 </body>
 </html>
